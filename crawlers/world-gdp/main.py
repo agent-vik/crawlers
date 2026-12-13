@@ -19,19 +19,6 @@ DATA_DIR = Path(__file__).parent.parent.parent / "data"
 OUTPUT_FILE = DATA_DIR / "world_gdp.csv"
 
 
-def get_existing_years() -> set[int]:
-    """Get years already in the CSV file"""
-    if not OUTPUT_FILE.exists():
-        return set()
-
-    years = set()
-    with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            years.add(int(row['year']))
-    return years
-
-
 def fetch_gdp_data() -> list[dict]:
     """Fetch GDP data from World Bank API"""
     current_year = datetime.now().year
